@@ -9,9 +9,10 @@ __pycache__/
 
 mlruns/
 
-# DVC pipeline outputs are ALSO committed to git (team wants them visible on GitHub).
-# DVC remote (S3) remains the versioned store; dvc.lock tracks hashes.
-# /artifacts
-# /reports
-# /monitoring
-# /logs
+# DVC pipeline outputs are managed by DVC (S3 remote), NOT git.
+# Code stays in git, data/models/logs versioned via `dvc push` / dvc.lock.
+/artifacts/*
+/reports/*
+/monitoring/*
+/logs/*
+!*/.gitkeep
